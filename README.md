@@ -1,84 +1,262 @@
 # Corte Certo — Sistema de Agendamento de Serviços
 
-Projeto Integrador Transdisciplinar em Engenharia de Software II (Cruzeiro do Sul Virtual).
-**Aluno:** Eduardo Adelino Garcia Junior — **RGM:** 31703429
+Projeto Integrador Transdisciplinar em Engenharia de Software II  
+**Instituição:** Cruzeiro do Sul Virtual  
+**Aluno:** Eduardo Adelino Garcia Junior  
+**RGM:** 31703429
 
-Aplicação web para agendar serviços de barbearia: o cliente cria conta, escolhe o serviço e o horário,
-acompanha os agendamentos e vê um painel com resumo e gráfico.
+## Sobre o projeto
 
-| Item | Tecnologia |
+O **Corte Certo** é uma aplicação web para gerenciamento de agendamentos de serviços de barbearia.
+
+O sistema permite que o cliente:
+
+- realize cadastro e autenticação;
+- consulte serviços disponíveis;
+- escolha horários para atendimento;
+- acompanhe seus agendamentos;
+- visualize um painel com informações resumidas dos atendimentos.
+
+A aplicação foi desenvolvida utilizando arquitetura MVC, separando responsabilidades entre modelo, controle e interface.
+
+---
+
+# Tecnologias utilizadas
+
+| Camada | Tecnologia |
 |---|---|
-| Back-end | Python 3.12 + Flask (padrão **MVC**) |
-| Banco de dados | PostgreSQL (produção) · SQLite (testes/dev) |
-| Front-end | HTML, CSS e JavaScript puros (responsivo) |
-| Testes | `unittest` (compatível com `pytest`) |
-| Hospedagem | Render (web service + PostgreSQL) |
-| Modo de codificação | Tradicional |
+| Back-end | Python 3.12 + Flask |
+| Arquitetura | MVC (Model-View-Controller) |
+| Banco de dados | PostgreSQL em produção e SQLite em desenvolvimento/testes |
+| Front-end | HTML, CSS e JavaScript puro |
+| Testes | unittest |
+| Hospedagem | Render (Web Service + PostgreSQL) |
 
-## Estrutura do repositório
+---
+
+# Estrutura do projeto
 
 ```
-backend/    app/models (M) · app/controllers (C) · app/db.py · app/validators.py · tests/
-frontend/   index.html (V) · style.css · app.js
-database/   schema.sql (projeto físico: tabelas, restrições, índices, carga inicial)
-docs/       situacao-1-planejamento · situacao-2-codificacao · situacao-3-testes
-render.yaml configuração de deploy
+backend/
+ ├── app/
+ │   ├── models/        # Camada de acesso aos dados
+ │   ├── controllers/   # Rotas e regras da aplicação
+ │   ├── db.py          # Conexão e operações com banco
+ │   └── validators.py  # Validações do sistema
+ └── tests/             # Testes automatizados
+
+frontend/
+ ├── index.html
+ ├── style.css
+ └── app.js
+
+database/
+ └── schema.sql         # Estrutura do banco PostgreSQL
+
+docs/
+ ├── situacao-1-planejamento
+ ├── situacao-2-codificacao
+ └── situacao-3-testes
+
+render.yaml              # Configuração de deploy
 ```
 
-MVC: **Model** (`backend/app/models`) concentra o SQL; **Controller** (`backend/app/controllers`) recebe as
-requisições, valida e responde JSON; **View** é o front-end em `frontend/`, que consome a API.
+---
 
-## Como rodar localmente
+# Arquitetura MVC
+
+O projeto utiliza o padrão MVC:
+
+**Model**
+- Responsável pela comunicação com o banco de dados.
+- Localizado em `backend/app/models`.
+
+**Controller**
+- Recebe requisições da aplicação.
+- Executa validações e regras de negócio.
+- Retorna respostas para o cliente.
+
+**View**
+- Interface desenvolvida em HTML, CSS e JavaScript.
+- Consome as APIs disponibilizadas pelo back-end.
+
+---
+
+# Execução local
+
+## Instalação
 
 ```bash
 cd backend
-python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+
+python -m venv .venv
+```
+
+Ativar ambiente virtual:
+
+Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Linux/Mac:
+
+```bash
+source .venv/bin/activate
+```
+
+Instalar dependências:
+
+```bash
 pip install -r requirements.txt
-python -m flask --app wsgi run --debug                  # http://127.0.0.1:5000 (usa SQLite local)
 ```
 
-Para usar PostgreSQL localmente, defina `DATABASE_URL=postgresql://usuario:senha@localhost:5432/corte_certo`.
+Executar aplicação:
 
-## Testes
+```bash
+python -m flask --app wsgi run --debug
+```
+
+A aplicação ficará disponível em:
+
+```
+http://127.0.0.1:5000
+```
+
+Durante desenvolvimento, o sistema utiliza SQLite.
+
+Para utilizar PostgreSQL localmente, configurar:
+
+```
+DATABASE_URL=postgresql://usuario:senha@localhost:5432/corte_certo
+```
+
+---
+
+# Testes automatizados
+
+Executar:
 
 ```bash
 cd backend
-python -m unittest -v      # ou: pytest
+
+python -m unittest -v
 ```
 
-Cobrem validações (data futura, horário comercial, senha, e-mail), autenticação, perfil, agendamentos,
-paginação/filtro/ordenação, isolamento entre usuários e dashboard.
+Os testes validam:
 
-## Deploy no Render
+- cadastro e autenticação;
+- validação de dados;
+- regras de agendamento;
+- horários permitidos;
+- isolamento entre usuários;
+- filtros e paginação;
+- funcionalidades do dashboard.
 
-1. Suba este repositório no GitHub.
-2. No Render: **New → Blueprint**, selecione o repositório (o `render.yaml` cria o web service e o PostgreSQL).
-3. Aguarde o build. A URL `(https://projeto-integrador-engenharia-software.onrender.com)` (ou similar) é o link da solução em funcionamento.
+---
 
-> O plano gratuito do PostgreSQL do Render expira após um período. Se precisar de banco permanente grátis,
-> use Neon ou Supabase e cole a connection string na variável `DATABASE_URL` do serviço.
+# Deploy em produção
 
-## API (resumo)
+A aplicação está hospedada no Render utilizando:
 
-| Método e rota | Descrição |
+- Web Service para execução do Flask;
+- PostgreSQL para armazenamento dos dados.
+
+Configurações principais:
+
+**Build Command**
+
+```
+pip install -r backend/requirements.txt
+```
+
+**Start Command**
+
+```
+gunicorn --chdir backend wsgi:app
+```
+
+A aplicação publicada está disponível em:
+
+https://projeto-integrador-engenharia-software.onrender.com
+
+---
+
+# Banco de dados
+
+O banco PostgreSQL possui as principais tabelas:
+
+- `usuarios`
+- `servicos`
+- `agendamentos`
+
+Também foram aplicadas restrições para garantir integridade dos dados:
+
+- chaves primárias;
+- chaves estrangeiras;
+- validações de campos;
+- controle de status dos agendamentos;
+- índices para melhoria de consultas;
+- índice único para evitar agendamento duplicado no mesmo horário.
+
+---
+
+# API principal
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| POST | `/api/auth/register` | Cadastro de usuário |
+| POST | `/api/auth/login` | Login |
+| POST | `/api/auth/logout` | Encerramento da sessão |
+| GET | `/api/auth/me` | Dados do usuário autenticado |
+| PUT | `/api/perfil` | Atualização de perfil |
+| PUT | `/api/perfil/senha` | Alteração de senha |
+| GET | `/api/servicos` | Lista de serviços |
+| GET | `/api/agendamentos` | Consulta de agendamentos |
+| POST | `/api/agendamentos` | Criação de agendamento |
+| PATCH | `/api/agendamentos/<id>/status` | Alteração de status |
+| DELETE | `/api/agendamentos/<id>` | Exclusão de agendamento |
+| GET | `/api/dashboard` | Dados do painel |
+
+---
+
+# Correções realizadas após avaliação
+
+| Problema identificado | Solução aplicada |
 |---|---|
-| `POST /api/auth/register` · `/login` · `/logout` · `GET /api/auth/me` | Conta e sessão |
-| `PUT /api/perfil` · `PUT /api/perfil/senha` | Editar dados e trocar senha |
-| `GET /api/servicos` | Lista de serviços |
-| `GET /api/agendamentos?pagina&por_pagina&q&status&ordem&direcao` | Listagem paginada, filtrada e ordenada |
-| `POST /api/agendamentos` | Criar (data futura, 08h–20h, horário livre) |
-| `PATCH /api/agendamentos/<id>/status` · `DELETE /api/agendamentos/<id>` | Concluir/cancelar e excluir |
-| `GET /api/dashboard` | Totais por status, por serviço e próximo horário |
+| Erro ao atualizar e-mail já utilizado | Tratamento de conflito retornando mensagem adequada |
+| Tabela com problema em telas pequenas | Adaptação responsiva para dispositivos móveis |
+| Permissão de datas retroativas | Validação no front-end e back-end |
+| Lentidão no carregamento do gráfico | Criação de índices no banco de dados |
+| Duplicidade de agendamentos por clique duplo | Bloqueio temporário do botão e restrição no banco |
 
-## Correções aplicadas a partir do laudo
+---
 
-| Problema relatado | Correção |
-|---|---|
-| Erro 500 ao salvar e-mail no perfil | `UPDATE` tratado: e-mail repetido retorna 409 com mensagem clara |
-| Tabela cortada no celular | Tabela vira lista de cartões em telas estreitas + rolagem horizontal de segurança |
-| Datas retroativas aceitas | Validação no front-end (`min` do campo) e no controller (`validar_data_hora`) |
-| Gráfico lento (> 5 s) | Índices em `agendamentos (usuario_id, data_hora)` e `(status)` |
-| Registros duplicados com duplo clique | Botão desabilitado durante a requisição + índice único de horário ativo no banco |
+# Funcionalidades não implementadas
 
-Funcionalidades ainda não implementadas (registradas no laudo): recuperação de senha por e-mail,
-upload de foto, exportação em PDF, notificações em tempo real, tema escuro manual e integração com pagamentos.
+As seguintes funcionalidades ficaram fora do escopo desta versão:
+
+- recuperação de senha por e-mail;
+- upload de foto de perfil;
+- exportação de relatórios em PDF;
+- notificações em tempo real;
+- tema claro/escuro manual;
+- integração com pagamentos.
+
+---
+
+# Evidências e documentação
+
+Os registros de testes, validações e evidências da aplicação estão disponíveis na pasta:
+
+```
+evidencias/
+```
+
+incluindo:
+
+- prints de funcionamento;
+- testes realizados;
+- validações do sistema;
+- registros utilizados no laudo de qualidade.
