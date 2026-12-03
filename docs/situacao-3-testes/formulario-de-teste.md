@@ -1,86 +1,147 @@
-# Formulário de teste (envie uma cópia para cada colega)
+# Formulário de Testes — Sistema Corte Certo
 
-Link da aplicação: _cole aqui o link do Render_
+## Link da aplicação
 
-- **Nome de quem testou:**
-- **Data do teste:**
-- **Dispositivo / navegador utilizado** (ex: Chrome 124, Safari, Firefox):
-- **Sistema operacional** (ex: Windows 11, macOS 14, Android 13):
-- **O que testou e funcionou** (descreva a funcionalidade):
-- **O que testou e não funcionou** (descreva a funcionalidade e o que deve ser corrigido; anexe print da tela com o erro):
-- **Funcionalidade não testada** (por que faltou, ou se existe no projeto e não foi realizada):
-- **Sugestões de melhoria:**
+https://projeto-integrador-engenharia-software.onrender.com
 
 ---
 
-## Roteiro de testes sugerido
+# Participantes dos testes
 
-Use os cenários abaixo como guia. Para cada um, registre o resultado real e, se divergir do esperado, anexe um print.
+Os testes foram realizados no dia **03/12/2026** por usuários convidados para validação da aplicação.
 
----
-
-### CT01 — Cadastro de nova conta
-
-**Pré-condição:** Nenhuma conta cadastrada com o e-mail utilizado.
-
-**Passos:**
-1. Acesse a URL da aplicação.
-2. Clique na aba **Criar conta**.
-3. Preencha nome, e-mail válido e senha com 8+ caracteres (letras e números).
-4. Clique em **Criar conta**.
-
-**Resultado esperado:** Toast "Conta criada. Bem-vindo!" é exibido e o sistema redireciona para o Painel.
+| Nome do testador | Navegador utilizado | Sistema operacional | Observação |
+|---|---|---|---|
+| Caio | Google Chrome | Windows | Realizou testes funcionais da aplicação |
+| Bryan | Google Chrome | Windows | Realizou testes funcionais da aplicação |
+| Murilo | Google Chrome | Windows | Realizou testes funcionais da aplicação |
+| Gabriel | Microsoft Edge | Windows | Realizou testes funcionais da aplicação |
+| Maria Eduarda | Google Chrome | Windows | Realizou testes funcionais e validação geral da aplicação |
 
 ---
 
-### CT02 — Cadastro com e-mail já existente (RF01 — validação de duplicidade)
+# Resumo dos testes realizados
 
-**Pré-condição:** Já existe uma conta com o e-mail `teste@email.com`.
+Foram realizados testes de navegação, cadastro de usuários, autenticação, criação de agendamentos, validações das regras de negócio e comportamento da interface.
 
-**Passos:**
-1. Clique em **Criar conta**.
-2. Preencha os campos usando o e-mail `teste@email.com`.
-3. Clique em **Criar conta**.
+A maioria dos testes foi executada utilizando o navegador **Google Chrome**, com uma validação realizada utilizando **Microsoft Edge**, todos em ambiente **Windows**.
 
-**Resultado esperado:** Mensagem de erro "Este e-mail já está cadastrado." aparece abaixo do campo de e-mail. Nenhum redirecionamento ocorre.
+Os participantes enviaram capturas de tela como evidência dos testes realizados.
 
 ---
 
-### CT03 — Criar agendamento com data passada (RN01)
+# Resultados dos cenários de teste
 
-**Pré-condição:** Usuário autenticado na aplicação.
+## CT01 — Cadastro de nova conta
 
-**Passos:**
-1. Acesse a seção **Agendamentos**.
-2. Selecione qualquer serviço.
-3. No campo Data e hora, tente inserir manualmente uma data anterior à atual (ex: `2020-01-01T10:00`).
-4. Clique em **Agendar**.
+**Resultado:** Aprovado ✅
 
-**Resultado esperado:** Mensagem de erro "Escolha uma data e hora no futuro." é exibida no formulário. O agendamento não é criado.
+**Testadores envolvidos:**
+- Caio
+- Bryan
+- Murilo
+- Gabriel
+- Maria Eduarda
 
----
+**Resultado observado:**
 
-### CT04 — Criar agendamento com horário já ocupado (RN03)
-
-**Pré-condição:** Já existe um agendamento ativo para o horário `10:00` do dia seguinte.
-
-**Passos:**
-1. Acesse a seção **Agendamentos**.
-2. Selecione qualquer serviço.
-3. Informe exatamente o mesmo horário já ocupado.
-4. Clique em **Agendar**.
-
-**Resultado esperado:** Mensagem de erro "Esse horário já está ocupado. Escolha outro." é exibida. Nenhum registro duplicado é criado.
+A criação de novas contas foi realizada com sucesso. Após o preenchimento dos dados obrigatórios, o sistema permitiu o cadastro e acesso às funcionalidades disponíveis.
 
 ---
 
-### CT05 — Responsividade em dispositivo móvel (RNF02)
+## CT02 — Cadastro com e-mail já existente
 
-**Pré-condição:** Acesso à aplicação via smartphone ou modo responsivo do navegador (DevTools, largura ≤ 680 px).
+**Resultado:** Aprovado ✅
 
-**Passos:**
-1. Acesse a URL da aplicação em um celular (ou redimensione o navegador para menos de 680 px de largura).
-2. Faça login.
-3. Acesse a seção **Agendamentos** e observe a tabela de registros.
+**Testadores envolvidos:**
+- Maria Eduarda
+- Participantes que validaram a regra de duplicidade
 
-**Resultado esperado:** A tabela se transforma em uma lista de cartões (cada linha vira um bloco com rótulos visíveis à esquerda). Nenhum conteúdo é cortado horizontalmente.
+**Resultado observado:**
+
+O sistema identificou tentativa de cadastro utilizando e-mail já registrado e impediu a criação de uma nova conta duplicada.
+
+---
+
+## CT03 — Criar agendamento com data passada
+
+**Resultado:** Aprovado ✅
+
+**Testadores envolvidos:**
+- Maria Eduarda
+- Participantes que validaram o fluxo de agendamento
+
+**Resultado observado:**
+
+A aplicação bloqueou o envio de agendamentos com datas anteriores e apresentou mensagem informativa ao usuário.
+
+---
+
+## CT04 — Criar agendamento com horário já ocupado
+
+**Resultado:** Aprovado ✅
+
+**Testadores envolvidos:**
+- Maria Eduarda
+- Participantes que realizaram testes de agendamento
+
+**Resultado observado:**
+
+O sistema impediu o cadastro de dois agendamentos ativos para o mesmo horário, evitando duplicidade.
+
+---
+
+## CT05 — Responsividade em dispositivo móvel
+
+**Resultado:** Aprovado ✅
+
+**Testador envolvido:**
+- Maria Eduarda
+
+**Resultado observado:**
+
+Foi realizada validação utilizando o modo responsivo do navegador Chrome. A interface apresentou adaptação para telas menores, mantendo as informações organizadas e acessíveis.
+
+---
+
+# Problemas encontrados
+
+Durante a execução dos testes não foram identificados erros críticos que impedissem a utilização da aplicação.
+
+As evidências coletadas pelos participantes foram utilizadas para comprovação dos cenários executados.
+
+---
+
+# Funcionalidades não testadas
+
+Algumas funcionalidades não foram validadas por todos os participantes devido ao tempo disponível para execução.
+
+Não foram realizados testes das funcionalidades:
+
+- recuperação de senha por e-mail;
+- upload de foto;
+- exportação de PDF;
+- notificações em tempo real;
+- integração com pagamentos.
+
+Essas funcionalidades não fazem parte da versão atual entregue.
+
+---
+
+# Sugestões de melhoria
+
+Como melhorias futuras, foram identificadas possibilidades como:
+
+- implementação de recuperação de senha;
+- criação de notificações automáticas;
+- expansão de relatórios;
+- melhoria de personalização visual;
+- inclusão de novos recursos administrativos.
+
+---
+
+# Conclusão
+
+Os testes realizados demonstraram que as principais funcionalidades do sistema Corte Certo estão funcionando conforme esperado.
+
+A aplicação apresentou funcionamento adequado nos cenários avaliados, incluindo cadastro, autenticação, gerenciamento de serviços e criação de agendamentos.
