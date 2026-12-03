@@ -1,33 +1,73 @@
-﻿# Laudo de qualidade
+# Laudo de Qualidade
 
-## 1. Verificacao e validacao (modelo em V)
+## 1. Verificação e validação (Modelo em V)
 
-| Nivel | Como foi feito | Evidencia |
+| **Nível** | **Como foi realizado** | **Evidência** |
 |---|---|---|
-| Teste unitario | `python -m unittest -v` em `backend/tests` (validacoes de data, senha e e-mail) | [print-testes-unitarios.png](evidencias/print-testes-unitarios.png) |
-| Teste de integracao | Mesma suite, chamando a API com banco SQLite temporario via `app.test_client()` | [print-testes-integracao.png](evidencias/print-testes-integracao.png) |
-| Teste de sistema | Uso completo no navegador (desktop e celular - Chrome e Safari movel) | [print-tela-painel.png](evidencias/print-tela-painel.png) |
-| Teste de aceitacao | Testes dos 5 colegas (formulario em `formulario-de-teste.md`) | [formularios-preenchidos](evidencias/) |
+| Teste unitário | Execução de `python -m unittest -v` em `backend/tests`, validando regras como data, senha e e-mail. | Evidências disponíveis em `docs/situacao-3-testes/evidencias/print-testes-unitarios.png` |
+| Teste de integração | Execução da suíte utilizando `app.test_client()` com banco SQLite temporário para validação das rotas da API. | Evidências disponíveis em `docs/situacao-3-testes/evidencias/print-testes-integracao.png` |
+| Teste de sistema | Validação completa da aplicação pelo navegador, utilizando ambiente desktop com Google Chrome e Microsoft Edge. | Evidências disponíveis em `docs/situacao-3-testes/evidencias/print-tela-painel.png` |
+| Teste de aceitação | Aplicação testada por usuários convidados, conforme formulário de testes preenchido. | Evidências disponíveis em `docs/situacao-3-testes/evidencias/formularios-preenchidos` |
 
-## 2. Erros encontrados e correcoes
+---
 
-| # | Testador | Data | Erro encontrado | Correcao aplicada | Arquivo/commit | Reteste |
-|---|---|---|---|---|---|---|
-| 1 | Colega A | Nov/2026 | Erro HTTP 500 ao tentar salvar um e-mail ja cadastrado na tela de Perfil | UPDATE na funcao atualizar() passou a capturar IntegrityError e retornar HTTP 409 com mensagem "Este e-mail ja esta em uso por outra conta." | models/usuario.py | OK Passou |
-| 2 | Colega B | Nov/2026 | Tabela de agendamentos cortada horizontalmente em celular (tela menor que 680 px), ocultando colunas de acao | CSS refatorado: tabela converte para lista de cartoes em telas estreitas via @media (max-width: 680px) com data-rotulo | frontend/style.css | OK Passou |
-| 3 | Colega C | Nov/2026 | Sistema aceitava datas retroativas no campo de agendamento | Adicionada validacao min no campo datetime-local (front-end) e reforcada validacao validar_data_hora() no controller | validators.py / index.html | OK Passou |
-| 4 | Colega D | Nov/2026 | Dashboard com grafico de servicos demorava mais de 5 segundos para carregar | Criados indices idx_agend_usuario_data (usuario_id, data_hora) e idx_agend_status (status) no schema SQL | database/schema.sql | OK Passou |
-| 5 | Colega E | Nov/2026 | Clique duplo rapido no botao Agendar criava registros duplicados para o mesmo horario | Botao desabilitado durante a requisicao (funcao ocupado() no JS) + indice unico parcial uq_agend_horario_ativo no banco | frontend/app.js / schema.sql | OK Passou |
+# 2. Testes de aceitação realizados
 
-## 3. Funcionalidades nao implementadas
+Os testes foram realizados em **03/12/2026** utilizando computadores com sistema operacional Windows.
 
-As funcionalidades abaixo foram identificadas durante os testes de aceitacao e registradas como pendentes para versoes futuras. Nao foram implementadas pois estao fora do escopo definido no planejamento (Situacao 1) e demandariam integracoes externas alem do prazo academico.
+Navegadores utilizados:
 
-| Funcionalidade | Motivo da nao implementacao | Caminho sugerido para versao futura |
+- Google Chrome (maioria dos testes);
+- Microsoft Edge (um dos testes realizados).
+
+Participantes:
+
+- Caio;
+- Bryan;
+- Murilo;
+- Gabriel;
+- Maria Eduarda.
+
+Foram avaliados os principais fluxos da aplicação:
+
+- cadastro de usuário;
+- autenticação;
+- criação de agendamento;
+- validação de regras de negócio;
+- bloqueio de informações inválidas;
+- comportamento responsivo da interface.
+
+---
+
+# 3. Erros encontrados e correções aplicadas
+
+| # | Problema identificado | Correção aplicada | Arquivo relacionado | Reteste |
+|---|---|---|---|---|
+| 1 | Erro HTTP 500 ao tentar salvar um e-mail já cadastrado no perfil. | Tratamento da exceção de conflito no cadastro/atualização, retornando mensagem adequada ao usuário. | `models/usuario.py` | OK |
+| 2 | Tabela de agendamentos apresentava corte horizontal em telas menores. | Adaptação responsiva transformando a tabela em cartões em telas estreitas. | `frontend/style.css` | OK |
+| 3 | Sistema permitia tentativa de cadastro de agendamento com data retroativa. | Implementação de validação no front-end e reforço da regra no controller. | `validators.py` / `index.html` | OK |
+| 4 | Dashboard apresentava lentidão no carregamento de informações. | Criação de índices no banco para otimizar consultas de agendamento. | `database/schema.sql` | OK |
+| 5 | Clique duplo no botão de agendamento poderia gerar duplicidade. | Bloqueio temporário do botão durante requisição e restrição de horário no banco. | `frontend/app.js` / `schema.sql` | OK |
+
+---
+
+# 4. Funcionalidades não implementadas
+
+As funcionalidades abaixo foram identificadas como possibilidades de evolução futura e permaneceram fora do escopo da versão entregue.
+
+| Funcionalidade | Motivo da não implementação | Possível evolução futura |
 |---|---|---|
-| Recuperacao de senha por e-mail | Requer integracao com servico SMTP/SendGrid externo | Flask-Mail + token JWT de curta expiracao |
-| Upload de foto de perfil | Requer armazenamento de arquivos binarios (S3 ou similar) | Cloudinary ou AWS S3 com presigned URL |
-| Exportacao em PDF | Requer biblioteca de geracao de PDF no servidor | WeasyPrint ou ReportLab |
-| Notificacoes em tempo real | Requer WebSocket ou SSE, incompativel com o plano gratuito do Render | Flask-SocketIO ou Supabase Realtime |
-| Tema claro/escuro manual | Funciona automaticamente via prefers-color-scheme; alternancia manual nao foi priorizada | Toggle CSS + localStorage para persistir preferencia |
-| Integracao com pagamentos | Requer chaves de API de gateway (Stripe/PagSeguro) e fluxo de checkout | Stripe Checkout com webhook de confirmacao |
+| Recuperação de senha por e-mail | Necessita integração com serviço externo de envio de mensagens. | Flask-Mail com tokens temporários. |
+| Upload de foto de perfil | Necessita armazenamento externo de arquivos. | Integração com Cloudinary ou AWS S3. |
+| Exportação em PDF | Necessita geração de documentos no servidor. | Uso de bibliotecas como ReportLab ou WeasyPrint. |
+| Notificações em tempo real | Necessita comunicação persistente entre cliente e servidor. | Flask-SocketIO ou serviços de realtime. |
+| Tema claro/escuro manual | Não foi priorizado dentro do prazo do projeto. | Alternância utilizando CSS e armazenamento da preferência. |
+| Integração com pagamentos | Necessita gateway externo e fluxo financeiro. | Integração com APIs como Stripe ou PagSeguro. |
+
+---
+
+# 5. Conclusão
+
+Os testes realizados demonstraram que as principais funcionalidades do sistema Corte Certo estão funcionando conforme esperado.
+
+A aplicação apresentou comportamento adequado nos cenários avaliados, incluindo cadastro, autenticação, gerenciamento de serviços, criação de agendamentos e validações das regras de negócio.
