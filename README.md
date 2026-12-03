@@ -53,7 +53,7 @@ paginação/filtro/ordenação, isolamento entre usuários e dashboard.
 
 1. Suba este repositório no GitHub.
 2. No Render: **New → Blueprint**, selecione o repositório (o `render.yaml` cria o web service e o PostgreSQL).
-3. Aguarde o build. A URL `https://corte-certo.onrender.com` (ou similar) é o link da solução em funcionamento.
+3. Aguarde o build. A URL `(https://projeto-integrador-engenharia-software.onrender.com)` (ou similar) é o link da solução em funcionamento.
 
 > O plano gratuito do PostgreSQL do Render expira após um período. Se precisar de banco permanente grátis,
 > use Neon ou Supabase e cole a connection string na variável `DATABASE_URL` do serviço.
